@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HYDROGEN X | OCTANE DEMONS</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --bg:#030a12;
+    --panel:#091725;
+    --cyan:#00e5ff;
+    --blue:#1685ff;
+    --gold:#ffc857;
+    --text:#eef8ff;
+    --muted:#91a9bd;
+    --border:#17354a;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial,Helvetica,sans-serif;
+    overflow-x:hidden;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+    radial-gradient(circle at 15% 10%,#00334b55,transparent 40%),
+    radial-gradient(circle at 85% 50%,#002c5b44,transparent 40%);
+    pointer-events:none;
+    z-index:-1;
+}
+
+header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:20px 5%;
+    border-bottom:1px solid var(--border);
+    background:#050d16;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.brand{
+    font-size:23px;
+    font-weight:900;
+    letter-spacing:4px;
+    color:var(--cyan);
+}
+
+.team{
+    color:var(--gold);
+    font-size:12px;
+    letter-spacing:3px;
+}
+
+.hero{
+    text-align:center;
+    padding:55px 20px 35px;
+}
+
+.eyebrow{
+    color:var(--cyan);
+    font-size:12px;
+    letter-spacing:5px;
+    font-weight:bold;
+}
+
+h1{
+    font-size:clamp(44px,8vw,100px);
+    letter-spacing:5px;
+    margin:15px 0;
+    background:linear-gradient(90deg,#ffffff,#00e5ff,#1685ff);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+}
+
+.subtitle{
+    color:var(--muted);
+    font-size:18px;
+    line-height:1.6;
+}
+
+.tag{
+    display:inline-block;
+    margin-top:18px;
+    padding:8px 18px;
+    border:1px solid #00e5ff55;
+    border-radius:30px;
+    color:var(--cyan);
+    font-size:12px;
+    letter-spacing:2px;
+}
+
+main{
+    width:min(1450px,94%);
+    margin:auto;
+}
+
+.panel{
+    background:linear-gradient(145deg,#0b1b2b,#07111d);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:22px;
+    box-shadow:0 10px 35px #0005;
+}
+
+.panel h2{
+    font-size:19px;
+    letter-spacing:1.5px;
+    margin-bottom:18px;
+    color:var(--cyan);
+}
+
+.dashboard{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:18px;
+}
+
+.status{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:11px;
+    letter-spacing:2px;
+    color:#75f5bc;
+}
+
+.dot{
+    width:9px;
+    height:9px;
+    background:#40ffa2;
+    border-radius:50%;
+    box-shadow:0 0 12px #40ffa2;
+}
+
+canvas{
+    display:block;
+    width:100%;
+    border-radius:12px;
+}
+
+#damCanvas{
+    background:#051320;
+    aspect-ratio:16/9;
+}
+
+.control{
+    margin:20px 0;
+}
+
+.control label{
+    display:flex;
+    justify-content:space-between;
+    font-size:14px;
+    color:var(--muted);
+    margin-bottom:10px;
+}
+
+.value{
+    color:var(--cyan);
+    font-weight:bold;
+}
+
+input[type=range]{
+    width:100%;
+    accent-color:var(--cyan);
+    cursor:pointer;
+}
+
+button{
+    border:1px solid var(--cyan);
+    background:#00e5ff15;
+    color:var(--cyan);
+    border-radius:9px;
+    padding:12px 18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.2s;
+}
+
+button:hover{
+    background:var(--cyan);
+    color:#00111b;
+}
+
+.actions{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:22px;
+}
+
+.metrics{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin:20px 0;
+}
+
+.metric{
+    padding:20px;
+    background:#081724;
+    border:1px solid var(--border);
+    border-radius:15px;
+}
+
+.metric small{
+    color:var(--muted);
+    font-size:12px;
+    letter-spacing:1px;
+}
+
+.metric strong{
+    display:block;
+    font-size:clamp(23px,3vw,40px);
+    color:var(--cyan);
+    margin:10px 0;
+}
+
+.metric:nth-child(2) strong{
+    color:var(--gold);
+}
+
+.section{
+    margin:22px 0;
+}
+
+.math-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+}
+
+.formula{
+    background:#030c16;
+    border-left:3px solid var(--cyan);
+    padding:17px;
+    margin:12px 0;
+    border-radius:5px;
+    font-size:20px;
+    line-height:1.6;
+    color:var(--gold);
+    overflow-wrap:anywhere;
+}
+
+p{
+    line-height:1.7;
+    color:var(--muted);
+}
+
+#graph{
+    aspect-ratio:2/1;
+    background:#030c16;
+}
+
+.legend{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-top:12px;
+    font-size:12px;
+    color:var(--muted);
+}
+
+.legend span{
+    display:flex;
+    align-items:center;
+    gap:7px;
+}
+
+.swatch{
+    width:12px;
+    height:12px;
+    border-radius:3px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:14px;
+}
+
+td,th{
+    padding:12px;
+    border-bottom:1px solid var(--border);
+    text-align:left;
+}
+
+th{
+    color:var(--cyan);
+}
+
+footer{
+    margin-top:35px;
+    padding:28px 15px;
+    border-top:1px solid var(--border);
+    text-align:center;
+    color:var(--muted);
+    line-height:1.8;
+}
+
+footer strong{
+    color:var(--gold);
+    letter-spacing:2px;
+}
+
+@media(max-width:900px){
+    .dashboard,.math-grid{
+        grid-template-columns:1fr;
+    }
+    .metrics{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:480px){
+    .panel{padding:14px}
+    .metric{padding:12px}
+    .hero{padding:35px 10px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">HYDROGEN X</div>
+    <div class="team">OCTANE DEMONS</div>
+</header>
+
+<section class="hero">
+    <div class="eyebrow">ENGINEERING MATHEMATICS</div>
+    <h1>HYDROGEN X</h1>
+    <div class="subtitle">
+        Intelligent Hydroelectric Power Generation Simulator
+    </div>
+    <div class="tag">UNIT 04 · INTEGRAL CALCULUS</div>
+</section>
+
+<main>
+
+<section class="dashboard">
+
+    <div class="panel">
+        <h2>HYDROELECTRIC PLANT</h2>
+        <div class="status">
+            <span class="dot" id="statusDot"></span>
+            <span id="statusText">SIMULATION ACTIVE</span>
+        </div>
+        <br>
+        <canvas id="damCanvas" width="1000" height="562"></canvas>
+    </div>
+
+    <div class="panel">
+        <h2>CONTROL PANEL</h2>
+
+        <div class="control">
+            <label>Water Head (m)
+                <span class="value" id="headVal">100</span>
+            </label>
+            <input id="head" type="range"
+                   min="10" max="300" value="100">
+        </div>
+
+        <div class="control">
+            <label>Flow Rate (m³/s)
+                <span class="value" id="flowVal">50</span>
+            </label>
+            <input id="flow" type="range"
+                   min="1" max="200" value="50">
+        </div>
+
+        <div class="control">
+            <label>Efficiency (%)
+                <span class="value" id="effVal">85</span>
+            </label>
+            <input id="eff" type="range"
+                   min="40" max="98" value="85">
+        </div>
+
+        <div class="control">
+            <label>Operating Duration (hours)
+                <span class="value" id="timeVal">24</span>
+            </label>
+            <input id="duration" type="range"
+                   min="1" max="72" value="24">
+        </div>
+
+        <div class="actions">
+            <button id="toggle">Pause</button>
+            <button id="reset">Reset</button>
+        </div>
+    </div>
+
+</section>
+
+<section class="metrics">
+
+    <div class="metric">
+        <small>GENERATED POWER</small>
+        <strong id="power">0 MW</strong>
+        <p>Electrical output</p>
+    </div>
+
+    <div class="metric">
+        <small>TOTAL ENERGY</small>
+        <strong id="energy">0 MWh</strong>
+        <p>Integrated energy</p>
+    </div>
+
+    <div class="metric">
+        <small>WATER VOLUME</small>
+        <strong id="volume">0</strong>
+        <p>Cubic metres</p>
+    </div>
+
+    <div class="metric">
+        <small>HYDRAULIC PRESSURE</small>
+        <strong id="pressure">0</strong>
+        <p>MPa (static gauge)</p>
+    </div>
+
+</section>
+
+<section class="math-grid section">
+
+    <div class="panel">
+        <h2>MATHEMATICAL ENGINE</h2>
+
+        <p>Hydroelectric power generation equation:</p>
+
+        <div class="formula">
+            P = ηρgQH
+        </div>
+
+        <p>
+            η = Efficiency<br>
+            ρ = Water density (1000 kg/m³)<br>
+            g = Gravity (9.81 m/s²)<br>
+            Q = Water discharge<br>
+            H = Hydraulic head
+        </p>
+
+        <div class="formula" id="liveFormula"></div>
+    </div>
+
+    <div class="panel">
+        <h2>INTEGRAL CALCULUS</h2>
+
+        <p>Total energy generated over time:</p>
+
+        <div class="formula">
+            E = ∫ P(t) dt
+        </div>
+
+        <p>
+            For constant power output, the integral
+            simplifies to:
+        </p>
+
+        <div class="formula">
+            E = P × t
+        </div>
+
+        <p>Live integrated result:</p>
+
+        <div class="formula" id="liveIntegral"></div>
+    </div>
+
+</section>
+
+<section class="panel section">
+    <h2>ENERGY GENERATION GRAPH</h2>
+    <p>
+        Cumulative electrical energy over the selected
+        operating duration, assuming constant power.
+    </p>
+    <br>
+
+    <canvas id="graph" width="1000" height="440"></canvas>
+
+    <div class="legend">
+        <span>
+            <i class="swatch" style="background:#00e5ff"></i>
+            Cumulative energy
+        </span>
+        <span>
+            <i class="swatch" style="background:#ffc857"></i>
+            Final energy
+        </span>
+    </div>
+</section>
+
+<section class="panel section">
+    <h2>UNIT 4 — SYLLABUS APPLICATION</h2>
+
+    <table>
+        <tr>
+            <th>Mathematical concept</th>
+            <th>Engineering application</th>
+        </tr>
+
+        <tr>
+            <td>Definite Integration</td>
+            <td>Total electrical energy</td>
+        </tr>
+
+        <tr>
+            <td>Single Integration</td>
+            <td>Total water discharge</td>
+        </tr>
+
+        <tr>
+            <td>Double Integration</td>
+            <td>Water volume over a reservoir area</td>
+        </tr>
+
+        <tr>
+            <td>Triple Integration</td>
+            <td>Mass of stored water</td>
+        </tr>
+
+        <tr>
+            <td>Area Under Curve</td>
+            <td>Energy from power-time graph</td>
+        </tr>
+    </table>
+</section>
+
+<section class="panel section">
+    <h2>ADVANCED INTEGRATION MODEL</h2>
+
+    <p>Water volume with time-varying discharge:</p>
+
+    <div class="formula">
+        V = ∫ Q(t) dt
+    </div>
+
+    <p>Reservoir volume with variable water depth:</p>
+
+    <div class="formula">
+        V = ∬ h(x,y) dx dy
+    </div>
+
+    <p>Water mass using density distribution:</p>
+
+    <div class="formula">
+        M = ∭ ρ(x,y,z) dV
+    </div>
+
+    <p>
+        These general equations extend the basic
+        constant-flow simulation to spatial and
+        time-dependent engineering models.
+    </p>
+</section>
+
+</main>
+
+<footer>
+    <strong>OCTANE DEMONS</strong><br>
+    HYDROGEN X — Mathematical Engineering Project<br>
+    U23MA102 · Calculus for Engineers<br>
+    Nehru Institute of Technology<br>
+    B.Tech Information Technology<br>
+    Designed & Developed by Sabarish P
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const controls = [
+    "head","flow","eff","duration"
+];
+
+const canvas = $("damCanvas");
+const ctx = canvas.getContext("2d");
+
+const graph = $("graph");
+const gctx = graph.getContext("2d");
+
+let running = true;
+let phase = 0;
+let previous = 0;
+
+let model = {
+    head:100,
+    flow:50,
+    efficiency:0.85,
+    hours:24,
+    power:0
+};
+
+function calculate(){
+
+    const H = Number($("head").value);
+    const Q = Number($("flow").value);
+    const eta = Number($("eff").value)/100;
+    const hours = Number($("duration").value);
+
+    const rho = 1000;
+    const gravity = 9.81;
+
+    const powerW = eta*rho*gravity*Q*H;
+    const powerMW = powerW/1000000;
+    const energyMWh = powerMW*hours;
+    const volume = Q*hours*3600;
+    const pressureMPa = rho*gravity*H/1000000;
+
+    model = {
+        head:H,
+        flow:Q,
+        efficiency:eta,
+        hours:hours,
+        power:powerMW
+    };
+
+    $("headVal").textContent = H;
+    $("flowVal").textContent = Q;
+    $("effVal").textContent = Math.round(eta*100);
+    $("timeVal").textContent = hours;
+
+    $("power").textContent =
+        powerMW.toFixed(2)+" MW";
+
+    $("energy").textContent =
+        energyMWh.toFixed(2)+" MWh";
+
+    $("volume").textContent =
+        volume.toLocaleString("en-IN");
+
+    $("pressure").textContent =
+        pressureMPa.toFixed(3);
+
+    $("liveFormula").textContent =
+        "P = "+eta.toFixed(2)+
+        " × 1000 × 9.81 × "+Q+
+        " × "+H+
+        " = "+powerMW.toFixed(3)+" MW";
+
+    $("liveIntegral").textContent =
+        "E = ∫₀ᵗ P dt = "+
+        powerMW.toFixed(3)+" × "+
+        hours+" = "+
+        energyMWh.toFixed(2)+" MWh";
+
+    drawGraph();
+}
+
+function polygon(points,fill,stroke){
+
+    ctx.beginPath();
+    ctx.moveTo(points[0][0],points[0][1]);
+
+    points.slice(1).forEach(p=>{
+        ctx.lineTo(p[0],p[1]);
+    });
+
+    ctx.closePath();
+    ctx.fillStyle=fill;
+    ctx.fill();
+
+    if(stroke){
+        ctx.strokeStyle=stroke;
+        ctx.lineWidth=2;
+        ctx.stroke();
+    }
+}
+
+function label(text,x,y,color="#bfefff",size=17){
+
+    ctx.fillStyle=color;
+    ctx.font="bold "+size+"px Arial";
+    ctx.fillText(text,x,y);
+}
+
+function drawDam(){
+
+    const W=1000,H=562;
+
+    ctx.clearRect(0,0,W,H);
+
+    const sky=ctx.createLinearGradient(0,0,0,H);
+    sky.addColorStop(0,"#041323");
+    sky.addColorStop(1,"#15394d");
+
+    ctx.fillStyle=sky;
+    ctx.fillRect(0,0,W,H);
+
+    polygon(
+        [[0,230],[130,90],[245,210],
+        [370,65],[540,235],[700,130],
+        [850,220],[1000,100],[1000,562],[0,562]],
+        "#102d3d"
+    );
+
+    const waterY=220-model.head*0.43;
+
+    const water=ctx.createLinearGradient(
+        0,waterY,0,500
+    );
+
+    water.addColorStop(0,"#00b6d5");
+    water.addColorStop(1,"#003a65");
+
+    ctx.fillStyle=water;
+    ctx.fillRect(0,waterY,365,500-waterY);
+
+    ctx.strokeStyle="#5ef5ff";
+    ctx.lineWidth=3;
+
+    ctx.beginPath();
+    ctx.moveTo(0,waterY);
+    ctx.lineTo(365,waterY);
+    ctx.stroke();
+
+    for(let i=0;i<14;i++){
+
+        const x=(i*37+phase*15)%365;
+        const y=waterY+12+(i*23)%
+            Math.max(20,480-waterY);
+
+        ctx.strokeStyle="#78e9ff55";
+        ctx.lineWidth=2;
+        ctx.beginPath();
+        ctx.moveTo(x,y);
+        ctx.lineTo(x+22,y);
+        ctx.stroke();
+    }
+
+    polygon(
+        [[350,105],[405,105],
+        [515,500],[305,500]],
+        "#506779","#91a9ba"
+    );
+
+    for(let i=0;i<7;i++){
+        ctx.strokeStyle="#283f51";
+        ctx.beginPath();
+        ctx.moveTo(340,175+i*44);
+        ctx.lineTo(420+i*11,175+i*44);
+        ctx.stroke();
+    }
+
+    ctx.fillStyle="#172d3d";
+    ctx.fillRect(335,91,85,20);
+
+    ctx.strokeStyle="#8aa4b6";
+    ctx.lineWidth=5;
+    ctx.strokeRect(335,91,85,20);
+
+    ctx.lineCap="round";
+    ctx.lineJoin="round";
+
+    ctx.beginPath();
+    ctx.moveTo(275,waterY+45);
+    ctx.lineTo(335,waterY+45);
+    ctx.lineTo(465,365);
+    ctx.lineTo(635,405);
+
+    ctx.strokeStyle="#263a4b";
+    ctx.lineWidth=39;
+    ctx.stroke();
+
+    ctx.strokeStyle="#0085a6";
+    ctx.lineWidth=25;
+    ctx.stroke();
+
+    ctx.setLineDash([12,18]);
+    ctx.lineDashOffset=-phase*50;
+    ctx.strokeStyle="#62f4ff";
+    ctx.lineWidth=8;
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.fillStyle="#081522";
+    ctx.fillRect(580,290,245,210);
+
+    ctx.strokeStyle="#355b70";
+    ctx.lineWidth=4;
+    ctx.strokeRect(580,290,245,210);
+
+    ctx.fillStyle="#14344a";
+    ctx.fillRect(570,275,265,20);
+
+    const tx=660,ty=405;
+
+    ctx.save();
+    ctx.translate(tx,ty);
+
+    ctx.fillStyle="#07121e";
+    ctx.beginPath();
+    ctx.arc(0,0,48,0,Math.PI*2);
+    ctx.fill();
+
+    ctx.strokeStyle="#00e5ff";
+    ctx.lineWidth=5;
+    ctx.stroke();
+
+    ctx.rotate(phase*(1+model.flow/40));
+
+    for(let i=0;i<8;i++){
+
+        ctx.rotate(Math.PI/4);
+
+        polygon(
+            [[0,0],[10,-10],[36,-15],[29,3]],
+            "#45d9f0"
+        );
+    }
+
+    ctx.fillStyle="#ffc857";
+    ctx.beginPath();
+    ctx.arc(0,0,9,0,Math.PI*2);
+    ctx.fill();
+
+    ctx.restore();
+
+    ctx.fillStyle="#344d60";
+    ctx.fillRect(710,386,35,15);
+
+    ctx.fillStyle="#173c54";
+    ctx.fillRect(745,355,60,78);
+
+    ctx.strokeStyle="#ffc857";
+    ctx.lineWidth=3;
+    ctx.strokeRect(745,355,60,78);
+
+    ctx.strokeStyle="#ffc857";
+    ctx.lineWidth=4;
+    ctx.beginPath();
+    ctx.moveTo(775,355);
+    ctx.lineTo(775,220);
+    ctx.lineTo(900,220);
+    ctx.stroke();
+
+    ctx.strokeStyle="#a3bacb";
+    ctx.lineWidth=5;
+
+    ctx.beginPath();
+    ctx.moveTo(900,210);
+    ctx.lineTo(855,500);
+    ctx.moveTo(900,210);
+    ctx.lineTo(945,500);
+    ctx.moveTo(875,370);
+    ctx.lineTo(925,370);
+    ctx.moveTo(865,435);
+    ctx.lineTo(935,435);
+    ctx.moveTo(870,330);
+    ctx.lineTo(930,330);
+    ctx.stroke();
+
+    ctx.fillStyle="#005578";
+    ctx.fillRect(0,500,1000,62);
+
+    ctx.strokeStyle="#3ee8ff";
+    ctx.lineWidth=3;
+
+    ctx.beginPath();
+    ctx.moveTo(0,500);
+    ctx.lineTo(1000,500);
+    ctx.stroke();
+
+    label("RESERVOIR",20,waterY+35);
+    label("DAM",350,75);
+    label("TURBINE",605,325);
+    label("GENERATOR",730,460,"#ffc857",14);
+    label("POWER GRID",840,185,"#ffc857",15);
+
+    label(
+        "HEAD: "+model.head+" m",
+        20,535,"#d5faff",16
+    );
+
+    label(
+        "FLOW: "+model.flow+" m³/s",
+        310,535,"#d5faff",16
+    );
+
+    label(
+        model.power.toFixed(2)+" MW",
+        760,535,"#ffc857",17
+    );
+}
+
+function drawGraph(){
+
+    const w=graph.width;
+    const h=graph.height;
+
+    const left=100;
+    const right=55;
+    const top=45;
+    const bottom=70;
+
+    const pw=w-left-right;
+    const ph=h-top-bottom;
+
+    const total=model.power*model.hours;
+    const maxY=total*1.15;
+
+    gctx.clearRect(0,0,w,h);
+
+    gctx.fillStyle="#030c16";
+    gctx.fillRect(0,0,w,h);
+
+    gctx.font="17px Arial";
+    gctx.lineWidth=1;
+
+    for(let i=0;i<=5;i++){
+
+        const y=top+ph-i*ph/5;
+
+        gctx.strokeStyle="#193347";
+        gctx.beginPath();
+        gctx.moveTo(left,y);
+        gctx.lineTo(w-right,y);
+        gctx.stroke();
+
+        gctx.fillStyle="#9cb4c9";
+        gctx.textAlign="right";
+        gctx.fillText(
+            (maxY*i/5).toFixed(0),
+            left-12,y+5
+        );
+    }
+
+    for(let i=0;i<=6;i++){
+
+        const x=left+pw*i/6;
+
+        gctx.strokeStyle="#193347";
+        gctx.beginPath();
+        gctx.moveTo(x,top);
+        gctx.lineTo(x,top+ph);
+        gctx.stroke();
+
+        gctx.fillStyle="#9cb4c9";
+        gctx.textAlign="center";
+        gctx.fillText(
+            (model.hours*i/6).toFixed(1),
+            x,top+ph+25
+        );
+    }
+
+    const x1=left;
+    const y1=top+ph;
+
+    const x2=left+pw;
+    const y2=top+ph-(total/maxY)*ph;
+
+    const fill=gctx.createLinearGradient(
+        0,top,0,top+ph
+    );
+
+    fill.addColorStop(0,"#00e5ff55");
+    fill.addColorStop(1,"#00e5ff05");
+
+    gctx.beginPath();
+    gctx.moveTo(x1,y1);
+    gctx.lineTo(x2,y2);
+    gctx.lineTo(x2,y1);
+    gctx.closePath();
+    gctx.fillStyle=fill;
+    gctx.fill();
+
+    gctx.beginPath();
+    gctx.moveTo(x1,y1);
+    gctx.lineTo(x2,y2);
+    gctx.strokeStyle="#00e5ff";
+    gctx.lineWidth=4;
+    gctx.stroke();
+
+    gctx.fillStyle="#ffc857";
+    gctx.beginPath();
+    gctx.arc(x2,y2,7,0,Math.PI*2);
+    gctx.fill();
+
+    gctx.textAlign="right";
+    gctx.fillText(
+        total.toFixed(2)+" MWh",
+        x2-12,y2-12
+    );
+
+    gctx.fillStyle="#bfefff";
+    gctx.textAlign="left";
+    gctx.fillText("Energy (MWh)",15,22);
+
+    gctx.textAlign="center";
+    gctx.fillText(
+        "Operating Time (hours)",
+        w/2,h-15
+    );
+}
+
+function animate(timestamp){
+
+    const dt=previous?
+        Math.min((timestamp-previous)/1000,0.05):0;
+
+    previous=timestamp;
+
+    if(running){
+        phase+=dt*(1+model.flow/100);
+    }
+
+    drawDam();
+
+    requestAnimationFrame(animate);
+}
+
+controls.forEach(id=>{
+    $(id).addEventListener("input",calculate);
+});
+
+$("toggle").addEventListener("click",()=>{
+
+    running=!running;
+
+    $("toggle").textContent=
+        running?"Pause":"Resume";
+
+    $("statusText").textContent=
+        running?
+        "SIMULATION ACTIVE":
+        "SIMULATION PAUSED";
+
+    $("statusDot").style.background=
+        running?"#40ffa2":"#ffc857";
+});
+
+$("reset").addEventListener("click",()=>{
+
+    $("head").value=100;
+    $("flow").value=50;
+    $("eff").value=85;
+    $("duration").value=24;
+
+    running=true;
+    phase=0;
+
+    $("toggle").textContent="Pause";
+    $("statusText").textContent=
+        "SIMULATION ACTIVE";
+
+    $("statusDot").style.background="#40ffa2";
+
+    calculate();
+});
+
+calculate();
+requestAnimationFrame(animate);
+</script>
+
+</body>
+</html>
